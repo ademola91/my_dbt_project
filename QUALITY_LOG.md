@@ -45,4 +45,5 @@ Before calculating November, the cleaned staging logic was validated against Jar
 1. **Ingestion Validation:** Reject or quarantine incoming trip telemetry where `distance_km >= 100` (or `<= 0`) pending dispatch verification before billing aggregation.
 2. **Master Data Enforcement:** Block sentinel IDs (`9999`) at order capture by enforcing active `rider_id` foreign-key lookup against the rider master service.
 3. **CI/CD Gate:** Require `dbt test` (including `assert_oct_dec_bank_reconciliation`) to pass prior to Finance payout exports.
+4. ** Continuous Integration (CI), Continuous Deployment / Delivery (CD). A CI/CD gate means requiring our automated dbt checks—especially the October and December bank reconciliation test—to pass before new transformations or payout figures are approved for Finance.
 

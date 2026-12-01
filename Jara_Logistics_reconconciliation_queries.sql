@@ -54,18 +54,7 @@ select
     round(sum(delivery_fee) filter (where is_duplicate and date_trunc('month', created_at) = '2025-11-01'), 2) as nov_duplicate_fee
 from dbt_ademola.stg_deliveries;
 
--- Q4: Raw status vs normalized_status breakdown
-select
-    status as raw_status,
-    normalized_status,
-    count(*) as row_count,
-    round(sum(delivery_fee), 2) as total_fee
-from dbt_ademola.stg_deliveries
-where not is_duplicate
-group by 1, 2
-order by 3 desc;
-
--- Q5 & Q6: Reproduce October bank figure (NGN 773,146) & get exact November payout
+-- Reproduce October, December bank figure  & get exact November payout
 select
     date_trunc('month', d.created_at)::date as month,
     coalesce(r.fleet, d.raw_delivery_fleet, 'unknown') as fleet_type,
@@ -79,7 +68,7 @@ where not d.is_duplicate
 group by 1, 2
 order by 1;
 
--- Q7: Reverse-engineer NGN 127,983,042 arithmetic on November partner deliveries( key part of the Capstone)
+-- Q7: Reverse-engineer NGN 127,983,042 arithmetic on November partner deliveries
 select
     count(*) as nov_partner_rows,
     count(*) filter (where not is_duplicate) as deduped_rows,
@@ -102,7 +91,7 @@ where table_schema = 'dbt_ademola'
   and table_name = 'stg_deliveries'
 order by ordinal_position;
 
--- 2. Breakdown by normalized_status (and check raw.deliveries status values too)
+-- 2. Breakdown by normalized_status (and check raw.deliveries status values)
 select
     normalized_status,
     count(*) as row_count,

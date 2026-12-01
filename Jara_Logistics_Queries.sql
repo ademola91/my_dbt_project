@@ -28,7 +28,7 @@ FROM raw.deliveries d
 LEFT JOIN raw.riders r
     ON d.rider_id = r.rider_id;
 
---- all data values and see how they behave across months (for example, completed vs. delivered, casing, or typos).
+--- all data values and see how they behave across months (for example, completed vs. delivered, casing. -- Checking Values and Spelling Variations
 SELECT
     status,
     COUNT(*) AS row_count,
