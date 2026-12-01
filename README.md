@@ -3,7 +3,7 @@
 # Jara Logistics — Partner Fleet Cost Reconciliation
 
 ## Overview
-End-to-end analytics engineering pipeline investigating an anomalous **NGN 127,983,042** partner fleet invoice in November 2025 against historical baselines (September–December 2025). Built using **MongoDB**, **PostgreSQL (Neon)**, and **dbt Core**.
+End-to-end analytics engineering pipeline investigating **NGN 127,983,042** partner fleet invoice in November 2025 against historical baselines (September–December 2025). Built using **MongoDB**, **PostgreSQL (Neon)**, and **dbt Core**.
 
 ## Architecture
 1. **Unstructured Ingestion (`mongodb/ticket_volume_weekly_by_category.js`):** Aggregates raw customer support tickets by ISO week, category, priority, and escalation status, exported to CSV and loaded into `raw.support_tickets_weekly`.
